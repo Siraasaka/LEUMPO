@@ -515,8 +515,8 @@
       <div class="status-bar">
         <div class="time" id="currentTime">12:34</div>
         <div class="battery-wifi">
-          <span>📶</span>
-          <span>🔋</span>
+          <span>ðŸ“¶</span>
+          <span>ðŸ”‹</span>
         </div>
       </div>
 
@@ -524,7 +524,7 @@
         <div class="dashboard-title">LEUMPO</div>
         <div class="dashboard-subtitle">Sistem Lampu Jalan Pintar</div>
         <div class="notification-icon" id="notificationIcon">
-          🔔
+          ðŸ””
           <div class="notification-badge" id="notificationBadge"></div>
         </div>
         <div class="connection-indicator" id="connectionIndicator"></div>
@@ -538,7 +538,7 @@
         <div class="card">
           <div class="card-header">
             <h3 id="lampTitle">LAMPU 1</h3>
-            <div class="lamp-icon" id="lampIcon">💡</div>
+            <div class="lamp-icon" id="lampIcon">ðŸ’¡</div>
           </div>
 
           <div class="status-section">
@@ -578,12 +578,12 @@
     <script>
       // Ganti dengan konfigurasi Firebase Anda dari Firebase Console
       const firebaseConfig = {
-        apiKey: "AIzaSyBYcAi27NPeenFWxkEiEtXKJ7a5a9gFeV8",
-        authDomain: "leumpo-b38cd.firebaseapp.com",
-        projectId: "leumpo-b38cd",
-        storageBucket: "leumpo-b38cd.firebasestorage.app",
-        messagingSenderId: "753765459612",
-        appId: "1:753765459612:web:0097375d88a864e94b2f59",
+        apiKey: "ISI_FIREBASE_API_KEY",
+        authDomain: "ISI_FIREBASE_PROJECT_ID.firebaseapp.com",
+        projectId: "ISI_FIREBASE_PROJECT_ID",
+        storageBucket: "ISI_FIREBASE_PROJECT_ID.firebasestorage.app",
+        messagingSenderId: "ISI_MESSAGING_SENDER_ID",
+        appId: "ISI_FIREBASE_APP_ID",
       };
 
       // Inisialisasi Firebase
@@ -619,7 +619,7 @@
 
       // Initialize
       document.addEventListener("DOMContentLoaded", function () {
-        console.log("🚀 LEUMPO Dashboard Starting...");
+        console.log("ðŸš€ LEUMPO Dashboard Starting...");
         updateTime();
         setInterval(updateTime, 1000);
 
@@ -651,7 +651,7 @@
       // Inisialisasi Listener Firebase
       function initializeFirebaseListeners() {
         console.log(
-          "🔗 Listening to Firebase Cloud Firestore for device status..."
+          "ðŸ”— Listening to Firebase Cloud Firestore for device status..."
         );
         updateFirebaseStatus("Menghubungkan...");
 
@@ -659,7 +659,7 @@
           (doc) => {
             if (doc.exists) {
               const data = doc.data();
-              console.log("📥 Firebase update:", data);
+              console.log("ðŸ“¥ Firebase update:", data);
               isConnected = true;
               updateConnectionStatus(true);
               updateFirebaseStatus("Terhubung");
@@ -692,7 +692,7 @@
             }
           },
           (error) => {
-            console.error("❌ Firebase listener error:", error);
+            console.error("âŒ Firebase listener error:", error);
             isConnected = false;
             updateConnectionStatus(false);
             updateFirebaseStatus("Error");
@@ -722,21 +722,21 @@
         COMMAND_DOC_REF.set(dataToSend, { merge: true }) // merge: true agar tidak menimpa field lain
           .then(() => {
             console.log(
-              `✅ Command sent to Firestore: ${commandType} = ${value}`
+              `âœ… Command sent to Firestore: ${commandType} = ${value}`
             );
             // showSuccessMessage(
             //   `Perintah "${commandType}: ${value}" berhasil dikirim`
             // );
           })
           .catch((error) => {
-            console.error("❌ Failed to send command to Firestore:", error);
+            console.error("âŒ Failed to send command to Firestore:", error);
             showErrorMessage("Gagal mengirim perintah: " + error.message);
           });
       }
 
       // Update FSM Status
       function updateFSMStatus(status) {
-        console.log(`🔄 FSM Status: ${status}`);
+        console.log(`ðŸ”„ FSM Status: ${status}`);
         const statusElement = elements.fsmStatus;
         statusElement.textContent = getStatusDisplayText(status);
         statusElement.className = "status-value " + getFSMStatusClass(status);
@@ -821,22 +821,22 @@
 
         switch (status.toUpperCase()) {
           case "NORMAL":
-            icon.textContent = "💡";
+            icon.textContent = "ðŸ’¡";
             icon.classList.add("active");
             break;
           case "REDUP":
-            icon.textContent = "🔅";
+            icon.textContent = "ðŸ”…";
             icon.classList.add("active");
             break;
           case "BERKEDIP":
-            icon.textContent = "⚡";
+            icon.textContent = "âš¡";
             icon.classList.add("active", "flickering");
             break;
           case "RUSAK":
-            icon.textContent = "⚠️";
+            icon.textContent = "âš ï¸";
             break;
           default:
-            icon.textContent = "💡"; // Default icon
+            icon.textContent = "ðŸ’¡"; // Default icon
         }
       }
 
@@ -911,7 +911,7 @@
 
       // Debug functions (disesuaikan untuk Firebase)
       window.sendDebugCommand = function (command) {
-        console.log(`🐛 Debug: Sending command "${command}"`);
+        console.log(`ðŸ› Debug: Sending command "${command}"`);
         if (command === "hidupkan" || command === "on") {
           sendFirebaseCommand("toggleLamp", true);
         } else if (command === "matikan" || command === "off") {
@@ -938,7 +938,7 @@
       };
 
       window.getFirebaseStatus = function () {
-        console.log("📊 Firebase Status:");
+        console.log("ðŸ“Š Firebase Status:");
         console.log("Connected:", isConnected);
         console.log("Project ID:", firebaseConfig.projectId);
         console.log("Device ID:", LIGHT_DEVICE_ID);
@@ -950,7 +950,7 @@
       };
 
       // Console info
-      console.log("🔧 Available debug functions:");
+      console.log("ðŸ”§ Available debug functions:");
       console.log(
         "- sendDebugCommand('hidupkan'|'matikan'): Send debug command"
       );

@@ -569,13 +569,13 @@
       <div class="status-bar">
         <div class="time" id="currentTime">12:34</div>
         <div class="battery-wifi">
-          <span>📶</span>
-          <span>🔋</span>
+          <span>ðŸ“¶</span>
+          <span>ðŸ”‹</span>
         </div>
       </div>
 
       <div class="dashboard-header">
-        <button class="back-button" onclick="goBack()">← Kembali</button>
+        <button class="back-button" onclick="goBack()">â† Kembali</button>
         <div class="dashboard-title">Detail Riwayat</div>
         <div class="dashboard-subtitle">Lampu 1</div>
         <div class="connection-indicator" id="connectionIndicator"></div>
@@ -587,14 +587,14 @@
 
         <div class="card">
           <div class="card-header">
-            <h3>📝 Riwayat Status</h3>
+            <h3>ðŸ“ Riwayat Status</h3>
             <div class="status-count">
               Total: <span id="statusCount">0</span>
             </div>
           </div>
           <div class="history-container" id="historyContainer">
             <div class="history-empty">
-              <div class="empty-icon">⏳</div>
+              <div class="empty-icon">â³</div>
               <div>Menunggu data riwayat...</div>
             </div>
           </div>
@@ -602,7 +602,7 @@
 
         <div class="card">
           <div class="card-header">
-            <h3>📊 Visualisasi Data</h3>
+            <h3>ðŸ“Š Visualisasi Data</h3>
             <div class="chart-info">
               <span id="chartInfo">Memuat...</span>
             </div>
@@ -657,12 +657,12 @@
     <script>
       // Ganti dengan konfigurasi Firebase Anda dari Firebase Console
       const firebaseConfig = {
-        apiKey: "AIzaSyBYcAi27NPeenFWxkEiEtXKJ7a5a9gFeV8",
-        authDomain: "leumpo-b38cd.firebaseapp.com",
-        projectId: "leumpo-b38cd",
-        storageBucket: "leumpo-b38cd.firebasestorage.app",
-        messagingSenderId: "753765459612",
-        appId: "1:753765459612:web:0097375d88a864e94b2f59",
+        apiKey: "ISI_FIREBASE_API_KEY",
+        authDomain: "ISI_FIREBASE_PROJECT_ID.firebaseapp.com",
+        projectId: "ISI_FIREBASE_PROJECT_ID",
+        storageBucket: "ISI_FIREBASE_PROJECT_ID.firebasestorage.app",
+        messagingSenderId: "ISI_MESSAGING_SENDER_ID",
+        appId: "ISI_FIREBASE_APP_ID",
       };
 
       // Inisialisasi Firebase
@@ -695,7 +695,7 @@
 
       // Initialize
       document.addEventListener("DOMContentLoaded", function () {
-        console.log("🚀 LEUMPO Detail Page Starting...");
+        console.log("ðŸš€ LEUMPO Detail Page Starting...");
         updateTime();
         setInterval(updateTime, 1000);
 
@@ -784,7 +784,7 @@
       // Inisialisasi Listener Riwayat Firebase
       function initializeFirebaseHistoryListener() {
         console.log(
-          "🔗 Listening to Firebase Cloud Firestore for status history..."
+          "ðŸ”— Listening to Firebase Cloud Firestore for status history..."
         );
         elements.mqttStatus.textContent = "Menghubungkan...";
 
@@ -828,7 +828,7 @@
               updateStatusCount();
             },
             (error) => {
-              console.error("❌ Firebase history listener error:", error);
+              console.error("âŒ Firebase history listener error:", error);
               isConnected = false;
               updateConnectionStatus(false);
               elements.mqttStatus.textContent = "Error";
@@ -847,7 +847,7 @@
         if (statusHistory.length === 0) {
           container.innerHTML = `
             <div class="history-empty">
-              <div class="empty-icon">⏳</div>
+              <div class="empty-icon">â³</div>
               <div>Menunggu data riwayat...</div>
             </div>
           `;
@@ -936,15 +936,15 @@
       function getStatusIcon(status) {
         switch (status.toUpperCase()) {
           case "NORMAL":
-            return "💡";
+            return "ðŸ’¡";
           case "REDUP":
-            return "🔅";
+            return "ðŸ”…";
           case "BERKEDIP":
-            return "⚡";
+            return "âš¡";
           case "RUSAK":
-            return "⚠️";
+            return "âš ï¸";
           default:
-            return "💡";
+            return "ðŸ’¡";
         }
       }
 
@@ -1013,7 +1013,7 @@
       };
 
       // Console info
-      console.log("🔧 Available debug functions:");
+      console.log("ðŸ”§ Available debug functions:");
       console.log(
         "- addTestData(): (Simulasi lokal) Add random test status data"
       );
